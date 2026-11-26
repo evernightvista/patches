@@ -1,0 +1,37 @@
+--- a/org.cachyos.scx-manager.desktop
++++ b/org.cachyos.scx-manager.desktop
+@@ -2,17 +2,34 @@
+ Type=Application
+ Version=1.0
+ Name=SchedExt GUI Manager
++Name[de]=SchedExt-GUI-Manager
+ Name[ja]=SchedExt GUI マネージャー
+ Name[fr]=Gestionnaire graphique SchedExt
++Name[ko]=SchedExt GUI 관리자
++Name[zh_CN]=SchedExt 图形界面管理器
++Name[zh_TW]=SchedExt 圖形介面管理器
+ GenericName=SCX Manager
++GenericName[de]=SCX-Manager
+ GenericName[ja]=SCX マネージャー
+ GenericName[fr]=Gestionnaire SCX
++GenericName[ko]=SCX 관리자
++GenericName[zh_CN]=SCX 管理器
++GenericName[zh_TW]=SCX 管理器
+ Keywords=cachyos;system;kernel;
++Keywords[de]=cachyos;system;kernel;System;Kernel;
+ Keywords[ja]=cachyos;system;kernel;システム;カーネル
+ Keywords[fr]=cachyos;système;noyau;
++Keywords[ko]=cachyos;system;kernel;시스템;커널;
++Keywords[zh_CN]=cachyos;system;kernel;系统;内核;
++Keywords[zh_TW]=cachyos;system;kernel;系統;核心;
+ Exec=scx-manager
+ Comment=Manage scx schedulers
++Comment[de]=scx-Scheduler verwalten
+ Comment[fr]=Gérer les ordonnanceurs scx
++Comment[ja]=scx スケジューラーを管理
++Comment[ko]=scx 스케줄러 관리
++Comment[zh_CN]=管理 scx 调度器
++Comment[zh_TW]=管理 scx 排程器
+ Icon=org.cachyos.scx-manager
+ Terminal=false
+ StartupNotify=false
