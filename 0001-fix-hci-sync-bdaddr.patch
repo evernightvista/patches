@@ -1,0 +1,42 @@
+From: Kernel Build Bot <kernel-bot@miryugaming.dev>
+Subject: [PATCH] net/bluetooth: Fix undeclared 'b' in hci_update_accept_list_sync
+
+The handheld patch (0001-handheld.patch) introduced a suspend check block in
+hci_update_accept_list_sync() that references variables from an older version
+of the function. The patch was originally made against a kernel version that
+used 'struct bdaddr_list *b, *t' for linked-list traversal of the accept list.
+
+In CachyOS 7.3.7-1 (kernel 7.3.7), this function was refactored to use
+'struct conn_params *params' array indexed by 'i', eliminating the old
+'bdaddr_list' variables entirely. However, the new code block added by the
+handheld patch still used 'b->bdaddr' and 'b->bdaddr_type', causing:
+
+    net/bluetooth/hci_sync.c:3062:60: error: 'b' undeclared
+
+Fix by replacing all references to '&b->bdaddr' / 'b->bdaddr_type' with the
+correct loop variable '&params[i].addr' / 'params[i].addr_type'.
+
+Fixes: 0001-handheld.patch
+Signed-off-by: Kernel Build Bot <kernel-bot@miryugaming.dev>
+---
+ net/bluetooth/hci_sync.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3059,11 +3059,12 @@
+ 		}
+ 
+ 		/* During suspend, only wakeable devices can be in acceptlist */
+-		conn_params = hci_conn_params_lookup(hdev,&b->bdaddr,b->bdaddr_type);
++		conn_params = hci_conn_params_lookup(hdev, &params[i].addr,
++						     params[i].addr_type);
+ 		if (conn_params && hdev->suspended &&
+ 		    !(conn_params->flags & HCI_CONN_FLAG_REMOTE_WAKEUP)) {
+-			hci_le_del_accept_list_sync(hdev, &b->bdaddr,
+-						    b->bdaddr_type);
++			hci_le_del_accept_list_sync(hdev, &params[i].addr,
++						    params[i].addr_type);
+ 			continue;
+ 		}
