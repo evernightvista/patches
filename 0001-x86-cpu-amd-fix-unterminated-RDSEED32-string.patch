@@ -1,0 +1,29 @@
+From: Evernight Vista Kernel Team <13278297951@sina.cn>
+Subject: [PATCH] x86/cpu/amd: fix unterminated RDSEED32 warning string
+
+The RDSEED32 warning emitted from init_amd_zen5() has its string literal
+split across two physical source lines, producing:
+
+  warning: missing terminating " character
+  error: unterminated argument list invoking macro 'pr_emerg_once'
+
+and breaking the build of arch/x86/kernel/cpu/amd.o. Join the string into a
+single properly terminated literal (with the trailing newline expected by
+pr_emerg_once()).
+
+---
+ arch/x86/kernel/cpu/amd.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+--- a/arch/x86/kernel/cpu/amd.c
++++ b/arch/x86/kernel/cpu/amd.c
+@@ -1050,8 +1050,7 @@
+ static void init_amd_zen5(struct cpuinfo_x86 *c)
+ {
+ 	if (!x86_match_min_microcode_rev(zen5_rdseed_microcode))
+-		pr_emerg_once("RDSEED32 is broken. Please update your firmware.
+-");
++		pr_emerg_once("RDSEED32 is broken. Please update your firmware.\n");
+ 
+ 	if (cpu_has(c, X86_FEATURE_INVLPGB) &&
+ 	    !cpu_has(c, X86_FEATURE_TLBSYNC_SFW_NO))
